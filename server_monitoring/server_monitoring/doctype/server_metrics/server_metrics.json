@@ -1,0 +1,260 @@
+{
+ "actions": [],
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "server",
+  "collected_at",
+  "sb_cpu",
+  "cpu_percent",
+  "load_1",
+  "load_5",
+  "load_15",
+  "cb1",
+  "process_count",
+  "uptime_seconds",
+  "sb_mem",
+  "mem_total",
+  "mem_used",
+  "mem_available",
+  "mem_percent",
+  "cb2",
+  "swap_total",
+  "swap_used",
+  "swap_percent",
+  "sb_disk",
+  "disk_total",
+  "disk_used",
+  "disk_free",
+  "disk_percent",
+  "cb3",
+  "disk_read_bps",
+  "disk_write_bps",
+  "disk_busy_percent",
+  "sb_net",
+  "net_sent_bps",
+  "net_recv_bps"
+ ],
+ "fields": [
+  {
+   "fieldname": "server",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Server",
+   "options": "Server",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "collected_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Collected At",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sb_cpu",
+   "fieldtype": "Section Break",
+   "label": "CPU"
+  },
+  {
+   "fieldname": "cpu_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "CPU %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "load_1",
+   "fieldtype": "Float",
+   "label": "Load 1m",
+   "read_only": 1
+  },
+  {
+   "fieldname": "load_5",
+   "fieldtype": "Float",
+   "label": "Load 5m",
+   "read_only": 1
+  },
+  {
+   "fieldname": "load_15",
+   "fieldtype": "Float",
+   "label": "Load 15m",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "process_count",
+   "fieldtype": "Int",
+   "label": "Process Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uptime_seconds",
+   "fieldtype": "Float",
+   "label": "Uptime (seconds)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_mem",
+   "fieldtype": "Section Break",
+   "label": "Memory"
+  },
+  {
+   "fieldname": "mem_total",
+   "fieldtype": "Float",
+   "label": "RAM Total (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mem_used",
+   "fieldtype": "Float",
+   "label": "RAM Used (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mem_available",
+   "fieldtype": "Float",
+   "label": "RAM Available (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mem_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "RAM %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "swap_total",
+   "fieldtype": "Float",
+   "label": "Swap Total (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "swap_used",
+   "fieldtype": "Float",
+   "label": "Swap Used (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "swap_percent",
+   "fieldtype": "Percent",
+   "label": "Swap %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_disk",
+   "fieldtype": "Section Break",
+   "label": "Disk (root filesystem)"
+  },
+  {
+   "fieldname": "disk_total",
+   "fieldtype": "Float",
+   "label": "Disk Total (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disk_used",
+   "fieldtype": "Float",
+   "label": "Disk Used (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disk_free",
+   "fieldtype": "Float",
+   "label": "Disk Free (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disk_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Disk %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disk_read_bps",
+   "fieldtype": "Float",
+   "label": "Disk Read (bytes/s)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disk_write_bps",
+   "fieldtype": "Float",
+   "label": "Disk Write (bytes/s)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disk_busy_percent",
+   "fieldtype": "Percent",
+   "label": "Disk I/O Utilisation %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_net",
+   "fieldtype": "Section Break",
+   "label": "Network"
+  },
+  {
+   "fieldname": "net_sent_bps",
+   "fieldtype": "Float",
+   "label": "Network Sent (bytes/s)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_recv_bps",
+   "fieldtype": "Float",
+   "label": "Network Received (bytes/s)",
+   "precision": "0",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-12 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Server Metrics",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Server Monitoring Admin"
+  }
+ ],
+ "sort_field": "collected_at",
+ "sort_order": "DESC",
+ "states": []
+}

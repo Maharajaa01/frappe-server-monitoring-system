@@ -1,0 +1,281 @@
+{
+ "actions": [],
+ "autoname": "field:server_name",
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "server_name",
+  "hostname",
+  "ip_address",
+  "enabled",
+  "cb1",
+  "status",
+  "agent_status",
+  "last_heartbeat",
+  "agent_version",
+  "sb_hw",
+  "operating_system",
+  "os_version",
+  "kernel",
+  "cb2",
+  "cpu_model",
+  "cpu_cores",
+  "total_ram_gb",
+  "total_disk_gb",
+  "sb_up",
+  "boot_time",
+  "uptime_seconds",
+  "cb3",
+  "latest_sample_at",
+  "sb_desc",
+  "description",
+  "latest_snapshot",
+  "sb_storage",
+  "last_storage_scan",
+  "storage_scan_requested",
+  "storage_snapshot",
+  "last_services_check",
+  "services_snapshot",
+  "sb_bench",
+  "bench_info_at",
+  "bench_info"
+ ],
+ "fields": [
+  {
+   "fieldname": "server_name",
+   "fieldtype": "Data",
+   "label": "Server Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "hostname",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Hostname"
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "IP Address"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Monitoring Enabled"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Unknown",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Unknown\nOnline\nOffline",
+   "read_only": 1
+  },
+  {
+   "default": "Never Connected",
+   "fieldname": "agent_status",
+   "fieldtype": "Select",
+   "label": "Agent Status",
+   "options": "Never Connected\nOnline\nOffline",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_heartbeat",
+   "fieldtype": "Datetime",
+   "label": "Last Heartbeat",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent_version",
+   "fieldtype": "Data",
+   "label": "Monitoring Agent Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_hw",
+   "fieldtype": "Section Break",
+   "label": "System (reported by the agent)"
+  },
+  {
+   "fieldname": "operating_system",
+   "fieldtype": "Data",
+   "label": "Operating System",
+   "read_only": 1
+  },
+  {
+   "fieldname": "os_version",
+   "fieldtype": "Data",
+   "label": "OS Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kernel",
+   "fieldtype": "Data",
+   "label": "Kernel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cpu_model",
+   "fieldtype": "Data",
+   "label": "CPU Model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cpu_cores",
+   "fieldtype": "Int",
+   "label": "CPU Core Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_ram_gb",
+   "fieldtype": "Float",
+   "label": "Total RAM (GiB)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_disk_gb",
+   "fieldtype": "Float",
+   "label": "Total Disk (GiB)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_up",
+   "fieldtype": "Section Break",
+   "label": "Uptime"
+  },
+  {
+   "fieldname": "boot_time",
+   "fieldtype": "Datetime",
+   "label": "Booted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uptime_seconds",
+   "fieldtype": "Float",
+   "label": "Server Uptime (seconds)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latest_sample_at",
+   "fieldtype": "Datetime",
+   "label": "Latest Sample At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_desc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "latest_snapshot",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Latest Snapshot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_storage",
+   "fieldtype": "Section Break",
+   "label": "Storage scan"
+  },
+  {
+   "fieldname": "last_storage_scan",
+   "fieldtype": "Datetime",
+   "label": "Last Storage Scan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "storage_scan_requested",
+   "fieldtype": "Check",
+   "label": "Storage Scan Requested",
+   "read_only": 1
+  },
+  {
+   "fieldname": "storage_snapshot",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Storage Snapshot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_services_check",
+   "fieldtype": "Datetime",
+   "label": "Last Services Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "services_snapshot",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Services Snapshot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_bench",
+   "fieldtype": "Section Break",
+   "label": "Bench Operations"
+  },
+  {
+   "fieldname": "bench_info_at",
+   "fieldtype": "Datetime",
+   "label": "Bench Info Reported At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bench_info",
+   "fieldtype": "JSON",
+   "label": "Bench Info",
+   "read_only": 1,
+   "description": "Apps on the bench and which operations the agent's config allows"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Server",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Server Monitoring Admin",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "server_name",
+ "track_changes": 1
+}

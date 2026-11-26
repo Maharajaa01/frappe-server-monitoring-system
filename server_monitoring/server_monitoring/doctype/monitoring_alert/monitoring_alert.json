@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "autoname": "ALT-.#####",
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "level",
+  "status",
+  "alert_type",
+  "cb1",
+  "server",
+  "site",
+  "alert_key",
+  "sb_msg",
+  "message",
+  "sb_time",
+  "first_detected",
+  "last_detected",
+  "occurrences",
+  "last_notified_at",
+  "cb2",
+  "acknowledged_by",
+  "acknowledged_at",
+  "resolved_at",
+  "resolved_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Level",
+   "options": "Information\nWarning\nCritical",
+   "read_only": 1
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nAcknowledged\nResolved",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "alert_type",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "server",
+   "fieldtype": "Link",
+   "label": "Server",
+   "options": "Server",
+   "read_only": 1
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Monitored Site",
+   "read_only": 1
+  },
+  {
+   "fieldname": "alert_key",
+   "fieldtype": "Data",
+   "label": "Deduplication Key",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sb_msg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_time",
+   "fieldtype": "Section Break",
+   "label": "Timeline"
+  },
+  {
+   "fieldname": "first_detected",
+   "fieldtype": "Datetime",
+   "label": "First Detected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_detected",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Last Detected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "occurrences",
+   "fieldtype": "Int",
+   "label": "Times Observed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_notified_at",
+   "fieldtype": "Datetime",
+   "label": "Last Notified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "acknowledged_by",
+   "fieldtype": "Link",
+   "label": "Acknowledged By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acknowledged_at",
+   "fieldtype": "Datetime",
+   "label": "Acknowledged At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_at",
+   "fieldtype": "Datetime",
+   "label": "Resolved At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_by",
+   "fieldtype": "Data",
+   "label": "Resolved By",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-12 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Monitoring Alert",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Server Monitoring Admin"
+  }
+ ],
+ "sort_field": "last_detected",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title"
+}

@@ -1,0 +1,253 @@
+{
+ "actions": [],
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_coll",
+  "sample_interval_seconds",
+  "heartbeat_timeout_seconds",
+  "cb1",
+  "dashboard_refresh_seconds",
+  "storage_scan_interval_minutes",
+  "services_check_interval_seconds",
+  "http_check_timeout_seconds",
+  "sb_thr",
+  "backup_max_age_hours",
+  "cb_thr",
+  "ssl_expiry_warning_days",
+  "disk_warning_percent",
+  "disk_critical_percent",
+  "ram_warning_percent",
+  "sb_thr2",
+  "cpu_warning_percent",
+  "cpu_sustained_minutes",
+  "cb_thr2",
+  "queue_backlog_jobs",
+  "storage_growth_gb_per_day",
+  "sb_alert",
+  "alerts_enabled",
+  "alert_cooldown_minutes",
+  "cb_alert",
+  "alert_email_recipients",
+  "sb_ret",
+  "metrics_retention_days",
+  "health_retention_days",
+  "storage_retention_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_coll",
+   "fieldtype": "Section Break",
+   "label": "Collection"
+  },
+  {
+   "default": "60",
+   "description": "How often the agent samples CPU, RAM, disk and network. Sent to agents on their next report. Minimum 10.",
+   "fieldname": "sample_interval_seconds",
+   "fieldtype": "Int",
+   "label": "Server Metrics Sampling Interval (seconds)",
+   "non_negative": 1
+  },
+  {
+   "default": "180",
+   "description": "An agent that has not reported for this long is marked Offline.",
+   "fieldname": "heartbeat_timeout_seconds",
+   "fieldtype": "Int",
+   "label": "Agent Heartbeat Timeout (seconds)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "description": "How often an open dashboard re-reads stored data. Independent of the sampling interval. 0 disables auto-refresh.",
+   "fieldname": "dashboard_refresh_seconds",
+   "fieldtype": "Int",
+   "label": "Dashboard Auto-refresh (seconds)",
+   "non_negative": 1
+  },
+  {
+   "default": "360",
+   "description": "How often the agent walks the bench to measure site, database and backup sizes. Minimum 15.",
+   "fieldname": "storage_scan_interval_minutes",
+   "fieldtype": "Int",
+   "label": "Storage Scan Interval (minutes)",
+   "non_negative": 1
+  },
+  {
+   "default": "120",
+   "description": "How often the agent checks Redis, queues, workers, MariaDB, every site's HTTP endpoint and backups. Minimum 30.",
+   "fieldname": "services_check_interval_seconds",
+   "fieldtype": "Int",
+   "label": "Service And Site Check Interval (seconds)",
+   "non_negative": 1
+  },
+  {
+   "default": "10",
+   "fieldname": "http_check_timeout_seconds",
+   "fieldtype": "Int",
+   "label": "Site Check Timeout (seconds)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "sb_thr",
+   "fieldtype": "Section Break",
+   "label": "Thresholds"
+  },
+  {
+   "default": "24",
+   "description": "A site whose newest database backup is older than this is shown as Stale.",
+   "fieldname": "backup_max_age_hours",
+   "fieldtype": "Int",
+   "label": "Backup Is Stale After (hours)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cb_thr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "14",
+   "fieldname": "ssl_expiry_warning_days",
+   "fieldtype": "Int",
+   "label": "Warn When Certificate Expires Within (days)",
+   "non_negative": 1
+  },
+  {
+   "default": "80",
+   "fieldname": "disk_warning_percent",
+   "fieldtype": "Int",
+   "label": "Disk Warning At (%)",
+   "non_negative": 1
+  },
+  {
+   "default": "90",
+   "fieldname": "disk_critical_percent",
+   "fieldtype": "Int",
+   "label": "Disk Critical At (%)",
+   "non_negative": 1
+  },
+  {
+   "default": "85",
+   "fieldname": "ram_warning_percent",
+   "fieldtype": "Int",
+   "label": "RAM Warning At (%)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "sb_thr2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "90",
+   "fieldname": "cpu_warning_percent",
+   "fieldtype": "Int",
+   "label": "CPU Warning At (%)",
+   "non_negative": 1
+  },
+  {
+   "default": "10",
+   "fieldname": "cpu_sustained_minutes",
+   "fieldtype": "Int",
+   "label": "CPU Must Stay High For (minutes)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cb_thr2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "50",
+   "fieldname": "queue_backlog_jobs",
+   "fieldtype": "Int",
+   "label": "Queue Backlog At (pending jobs)",
+   "non_negative": 1
+  },
+  {
+   "default": "5",
+   "fieldname": "storage_growth_gb_per_day",
+   "fieldtype": "Float",
+   "label": "Abnormal Disk Growth (GB in 24 hours)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "sb_alert",
+   "fieldtype": "Section Break",
+   "label": "Alerts"
+  },
+  {
+   "default": "1",
+   "fieldname": "alerts_enabled",
+   "fieldtype": "Check",
+   "label": "Raise Alerts"
+  },
+  {
+   "default": "30",
+   "description": "A problem that clears and returns within this time reopens its alert instead of creating and notifying a new one.",
+   "fieldname": "alert_cooldown_minutes",
+   "fieldtype": "Int",
+   "label": "Alert Cooldown (minutes)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cb_alert",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Comma-separated addresses. Leave empty for in-app notifications only.",
+   "fieldname": "alert_email_recipients",
+   "fieldtype": "Small Text",
+   "label": "Also Email Alerts To"
+  },
+  {
+   "fieldname": "sb_ret",
+   "fieldtype": "Section Break",
+   "label": "Retention"
+  },
+  {
+   "default": "30",
+   "description": "Older Server Metrics rows are purged daily. Only monitoring telemetry is ever purged.",
+   "fieldname": "metrics_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Server Metrics For (days)",
+   "non_negative": 1
+  },
+  {
+   "default": "30",
+   "fieldname": "health_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Site Health Checks And Service Metrics For (days)",
+   "non_negative": 1
+  },
+  {
+   "default": "365",
+   "description": "Older Site Storage Snapshot rows are purged daily. Growth charts need history, so keep this long.",
+   "fieldname": "storage_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Site Storage Snapshots For (days)",
+   "non_negative": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-12 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Monitoring Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Server Monitoring Admin",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,20 @@
+{
+	"name": "server-monitor-ui",
+	"private": true,
+	"version": "0.4.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build --base=/assets/server_monitoring/frontend/ && node scripts/postbuild.mjs"
+	},
+	"dependencies": {
+		"@fontsource/ibm-plex-sans": "^5.1.0",
+		"@fontsource/ibm-plex-sans-condensed": "^5.1.0",
+		"vue": "^3.5.13",
+		"vue-router": "^4.4.5"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-vue": "^5.2.4",
+		"vite": "^5.4.21"
+	}
+}

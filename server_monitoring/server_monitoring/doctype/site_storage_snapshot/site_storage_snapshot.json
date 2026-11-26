@@ -1,0 +1,178 @@
+{
+ "actions": [],
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "site",
+  "server",
+  "collected_at",
+  "sb_sizes",
+  "database_size",
+  "db_data_length",
+  "db_index_length",
+  "db_data_free",
+  "db_physical_size",
+  "db_table_count",
+  "cb_s1",
+  "private_files_size",
+  "public_files_size",
+  "backup_size",
+  "logs_size",
+  "other_files_size",
+  "site_directory_size",
+  "total_site_storage"
+ ],
+ "fields": [
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Site",
+   "options": "Monitored Site",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "server",
+   "fieldtype": "Link",
+   "label": "Server",
+   "options": "Server",
+   "read_only": 1
+  },
+  {
+   "fieldname": "collected_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Collected At",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sb_sizes",
+   "fieldtype": "Section Break",
+   "label": "Storage (-1 = not measured)"
+  },
+  {
+   "description": "Logical size: data + indexes as reported by information_schema.",
+   "fieldname": "database_size",
+   "fieldtype": "Float",
+   "label": "Database Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_data_length",
+   "fieldtype": "Float",
+   "label": "Database Data (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_index_length",
+   "fieldtype": "Float",
+   "label": "Database Indexes (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Allocated to tables but unused (reclaimable only by rebuilding tables).",
+   "fieldname": "db_data_free",
+   "fieldtype": "Float",
+   "label": "Database Free Space (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Blocks used by the schema directory. Empty when the agent's user cannot read the MariaDB data directory.",
+   "fieldname": "db_physical_size",
+   "fieldtype": "Float",
+   "label": "Database Size On Disk (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_table_count",
+   "fieldtype": "Int",
+   "label": "Table Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_s1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "private_files_size",
+   "fieldtype": "Float",
+   "label": "Private Files Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "public_files_size",
+   "fieldtype": "Float",
+   "label": "Public Files Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "backup_size",
+   "fieldtype": "Float",
+   "label": "Backup Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "logs_size",
+   "fieldtype": "Float",
+   "label": "Logs Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_files_size",
+   "fieldtype": "Float",
+   "label": "Other Site Files (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Everything under the site folder, including the four categories above.",
+   "fieldname": "site_directory_size",
+   "fieldtype": "Float",
+   "label": "Site Directory Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Site directory + logical database size. Backups are inside the site directory and are counted once.",
+   "fieldname": "total_site_storage",
+   "fieldtype": "Float",
+   "label": "Total Site Storage (bytes)",
+   "precision": "0",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-12 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Site Storage Snapshot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Server Monitoring Admin"
+  }
+ ],
+ "sort_field": "collected_at",
+ "sort_order": "DESC",
+ "states": []
+}

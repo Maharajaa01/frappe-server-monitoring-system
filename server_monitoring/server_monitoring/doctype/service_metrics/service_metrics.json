@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "server",
+  "collected_at",
+  "sb_redis",
+  "redis_ok",
+  "redis_cache_memory",
+  "redis_queue_memory",
+  "redis_clients",
+  "sb_jobs",
+  "jobs_pending",
+  "jobs_started",
+  "jobs_failed",
+  "cb1",
+  "workers",
+  "workers_busy",
+  "scheduler_running",
+  "sb_db",
+  "db_connections",
+  "db_slow_queries",
+  "db_questions",
+  "sb_sites",
+  "sites_online",
+  "sites_offline"
+ ],
+ "fields": [
+  {
+   "fieldname": "server",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Server",
+   "options": "Server",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "collected_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Collected At",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sb_redis",
+   "fieldtype": "Section Break",
+   "label": "Redis"
+  },
+  {
+   "fieldname": "redis_ok",
+   "fieldtype": "Check",
+   "label": "All Redis Instances Reachable",
+   "read_only": 1
+  },
+  {
+   "fieldname": "redis_cache_memory",
+   "fieldtype": "Float",
+   "label": "Redis Cache Memory (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "redis_queue_memory",
+   "fieldtype": "Float",
+   "label": "Redis Queue Memory (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "redis_clients",
+   "fieldtype": "Int",
+   "label": "Redis Clients",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_jobs",
+   "fieldtype": "Section Break",
+   "label": "Background Jobs"
+  },
+  {
+   "fieldname": "jobs_pending",
+   "fieldtype": "Int",
+   "label": "Pending Jobs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jobs_started",
+   "fieldtype": "Int",
+   "label": "Running Jobs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jobs_failed",
+   "fieldtype": "Int",
+   "label": "Failed Jobs (in registry)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "workers",
+   "fieldtype": "Int",
+   "label": "Workers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workers_busy",
+   "fieldtype": "Int",
+   "label": "Busy Workers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scheduler_running",
+   "fieldtype": "Check",
+   "label": "Scheduler Process Running",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_db",
+   "fieldtype": "Section Break",
+   "label": "MariaDB"
+  },
+  {
+   "fieldname": "db_connections",
+   "fieldtype": "Int",
+   "label": "Connections",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_slow_queries",
+   "fieldtype": "Float",
+   "label": "Slow Queries (cumulative)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_questions",
+   "fieldtype": "Float",
+   "label": "Statements (cumulative)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_sites",
+   "fieldtype": "Section Break",
+   "label": "Sites"
+  },
+  {
+   "fieldname": "sites_online",
+   "fieldtype": "Int",
+   "label": "Sites Online",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sites_offline",
+   "fieldtype": "Int",
+   "label": "Sites Offline",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-12 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Service Metrics",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Server Monitoring Admin"
+  }
+ ],
+ "sort_field": "collected_at",
+ "sort_order": "DESC",
+ "states": []
+}

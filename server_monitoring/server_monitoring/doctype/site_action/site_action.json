@@ -1,0 +1,158 @@
+{
+ "actions": [],
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "site",
+  "target",
+  "server",
+  "action",
+  "status",
+  "cb1",
+  "requested_by",
+  "requested_at",
+  "handed_at",
+  "progress_at",
+  "finished_at",
+  "sb_d",
+  "detail",
+  "params",
+  "admin_password",
+  "log"
+ ],
+ "fields": [
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Site",
+   "options": "Monitored Site",
+   "read_only": 1,
+   "reqd": 0,
+   "search_index": 1
+  },
+  {
+   "fieldname": "target",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Target",
+   "read_only": 1,
+   "description": "New site name, or repository for Get App"
+  },
+  {
+   "fieldname": "server",
+   "fieldtype": "Link",
+   "label": "Server",
+   "options": "Server",
+   "read_only": 1
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Action",
+   "options": "Clear Cache\nRestart Web Workers\nNew Site\nGet App\nInstall App",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Requested",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Requested\nRunning\nSucceeded\nFailed\nExpired",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_at",
+   "fieldtype": "Datetime",
+   "label": "Requested At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "handed_at",
+   "fieldtype": "Datetime",
+   "label": "Given To Agent At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "progress_at",
+   "fieldtype": "Datetime",
+   "label": "Last Progress At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished_at",
+   "fieldtype": "Datetime",
+   "label": "Finished At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_d",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "detail",
+   "fieldtype": "Data",
+   "label": "Result",
+   "read_only": 1
+  },
+  {
+   "fieldname": "params",
+   "fieldtype": "Small Text",
+   "label": "Parameters",
+   "read_only": 1,
+   "description": "JSON; never holds a password"
+  },
+  {
+   "fieldname": "admin_password",
+   "fieldtype": "Password",
+   "label": "Administrator Password",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "New Site only; deleted once handed to the agent"
+  },
+  {
+   "fieldname": "log",
+   "fieldtype": "Long Text",
+   "label": "Output",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Site Action",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Server Monitoring Admin"
+  }
+ ],
+ "sort_field": "requested_at",
+ "sort_order": "DESC",
+ "states": []
+}

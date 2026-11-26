@@ -1,0 +1,1 @@
+import{o as s,c as a,a as t,K as o,n as r}from"./index-B_Lz57wh.js";const p={__name:"Pill",props:{kind:{type:String,default:"unknown"}},setup(n){return(l,e)=>(s(),a("span",{class:r(["pill",n.kind])},[e[0]||(e[0]=t("i",null,null,-1)),o(l.$slots,"default")],2))}};export{p as _};

@@ -1,0 +1,8 @@
+{
+	"name": "server_monitoring",
+	"private": true,
+	"scripts": {
+		"postinstall": "cd frontend && yarn install",
+		"build": "cd frontend && yarn build"
+	}
+}

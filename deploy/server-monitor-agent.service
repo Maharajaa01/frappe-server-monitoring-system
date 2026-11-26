@@ -1,0 +1,26 @@
+# Preferred way to run the agent (needs root to install):
+#   sudo cp deploy/server-monitor-agent.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now server-monitor-agent
+# It is deliberately not part of the bench's supervisor group, so restarting or
+# stopping the bench does not stop monitoring.
+[Unit]
+Description=Server Monitoring agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=frappe
+Group=frappe
+WorkingDirectory=/home/frappe/dreamtech-bench/apps/server_monitoring
+ExecStart=/home/frappe/dreamtech-bench/env/bin/python -m server_monitoring.agent
+Restart=always
+RestartSec=10
+# The agent only reads system state and writes its own spool.
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+Nice=10
+MemoryMax=150M
+
+[Install]
+WantedBy=multi-user.target

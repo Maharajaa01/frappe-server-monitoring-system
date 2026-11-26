@@ -1,0 +1,439 @@
+{
+ "actions": [],
+ "autoname": "field:site_name",
+ "creation": "2026-11-12 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "site_name",
+  "server",
+  "bench_name",
+  "removed",
+  "cb1",
+  "site_status",
+  "last_successful_check",
+  "last_response_time",
+  "last_health_check",
+  "http_status",
+  "check_failure",
+  "check_detail",
+  "ssl_expiry",
+  "availability_check_enabled",
+  "maintenance_mode",
+  "sb_sched",
+  "scheduler_enabled",
+  "last_scheduler_run",
+  "cb_sched",
+  "db_connect_ms",
+  "largest_tables",
+  "sb_app",
+  "frappe_version",
+  "erpnext_version",
+  "database_name",
+  "database_status",
+  "cb2",
+  "installed_applications",
+  "sb_sizes",
+  "database_size",
+  "db_data_length",
+  "db_index_length",
+  "db_data_free",
+  "db_physical_size",
+  "db_table_count",
+  "cb_s1",
+  "private_files_size",
+  "public_files_size",
+  "backup_size",
+  "logs_size",
+  "other_files_size",
+  "site_directory_size",
+  "total_site_storage",
+  "sb_scan",
+  "last_storage_scan",
+  "refresh_requested",
+  "cb3",
+  "last_backup_time",
+  "backup_file_count",
+  "last_files_backup_time",
+  "latest_backup_size",
+  "backup_interval_hours",
+  "backup_issue",
+  "backup_files",
+  "largest_files"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Data",
+   "label": "Site Name",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "server",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Server",
+   "options": "Server",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "bench_name",
+   "fieldtype": "Data",
+   "label": "Bench Name",
+   "read_only": 1
+  },
+  {
+   "description": "Set when a full scan no longer finds this site.",
+   "fieldname": "removed",
+   "fieldtype": "Check",
+   "label": "No Longer On Server",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Checked",
+   "fieldname": "site_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Site Status",
+   "options": "Not Checked\nOnline\nOffline",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_successful_check",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_response_time",
+   "fieldtype": "Float",
+   "label": "Last Response Time (ms)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_health_check",
+   "fieldtype": "Datetime",
+   "label": "Last Health Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "http_status",
+   "fieldtype": "Int",
+   "label": "HTTP Status",
+   "read_only": 1
+  },
+  {
+   "description": "dns, network, tls or application",
+   "fieldname": "check_failure",
+   "fieldtype": "Data",
+   "label": "Failure Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_detail",
+   "fieldtype": "Data",
+   "label": "Failure Detail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ssl_expiry",
+   "fieldtype": "Datetime",
+   "label": "Certificate Expires",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "availability_check_enabled",
+   "fieldtype": "Check",
+   "label": "Check This Site Over HTTP"
+  },
+  {
+   "fieldname": "maintenance_mode",
+   "fieldtype": "Check",
+   "label": "Maintenance Mode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_sched",
+   "fieldtype": "Section Break",
+   "label": "Scheduler And Database"
+  },
+  {
+   "fieldname": "scheduler_enabled",
+   "fieldtype": "Check",
+   "label": "Scheduler Enabled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_scheduler_run",
+   "fieldtype": "Datetime",
+   "label": "Last Scheduled Job Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_sched",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "db_connect_ms",
+   "fieldtype": "Float",
+   "label": "Database Connect Time (ms)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "largest_tables",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Largest Tables",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_app",
+   "fieldtype": "Section Break",
+   "label": "Application"
+  },
+  {
+   "fieldname": "frappe_version",
+   "fieldtype": "Data",
+   "label": "Frappe Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erpnext_version",
+   "fieldtype": "Data",
+   "label": "ERPNext Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "database_name",
+   "fieldtype": "Data",
+   "label": "Database Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "database_status",
+   "fieldtype": "Data",
+   "label": "Database Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "installed_applications",
+   "fieldtype": "JSON",
+   "label": "Installed Applications",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_sizes",
+   "fieldtype": "Section Break",
+   "label": "Storage (-1 = not measured)"
+  },
+  {
+   "description": "Logical size: data + indexes as reported by information_schema.",
+   "fieldname": "database_size",
+   "fieldtype": "Float",
+   "label": "Database Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_data_length",
+   "fieldtype": "Float",
+   "label": "Database Data (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_index_length",
+   "fieldtype": "Float",
+   "label": "Database Indexes (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Allocated to tables but unused (reclaimable only by rebuilding tables).",
+   "fieldname": "db_data_free",
+   "fieldtype": "Float",
+   "label": "Database Free Space (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Blocks used by the schema directory. Empty when the agent's user cannot read the MariaDB data directory.",
+   "fieldname": "db_physical_size",
+   "fieldtype": "Float",
+   "label": "Database Size On Disk (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "db_table_count",
+   "fieldtype": "Int",
+   "label": "Table Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_s1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "private_files_size",
+   "fieldtype": "Float",
+   "label": "Private Files Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "public_files_size",
+   "fieldtype": "Float",
+   "label": "Public Files Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "backup_size",
+   "fieldtype": "Float",
+   "label": "Backup Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "logs_size",
+   "fieldtype": "Float",
+   "label": "Logs Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_files_size",
+   "fieldtype": "Float",
+   "label": "Other Site Files (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Everything under the site folder, including the four categories above.",
+   "fieldname": "site_directory_size",
+   "fieldtype": "Float",
+   "label": "Site Directory Size (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "description": "Site directory + logical database size. Backups are inside the site directory and are counted once.",
+   "fieldname": "total_site_storage",
+   "fieldtype": "Float",
+   "label": "Total Site Storage (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_scan",
+   "fieldtype": "Section Break",
+   "label": "Scan"
+  },
+  {
+   "fieldname": "last_storage_scan",
+   "fieldtype": "Datetime",
+   "label": "Last Storage Scan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refresh_requested",
+   "fieldtype": "Check",
+   "label": "Refresh Requested",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_backup_time",
+   "fieldtype": "Datetime",
+   "label": "Last Backup Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "backup_file_count",
+   "fieldtype": "Int",
+   "label": "Backup Files",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_files_backup_time",
+   "fieldtype": "Datetime",
+   "label": "Last Files Backup Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "latest_backup_size",
+   "fieldtype": "Float",
+   "label": "Latest Database Backup (bytes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "backup_interval_hours",
+   "fieldtype": "Float",
+   "label": "Observed Backup Interval (hours)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "backup_issue",
+   "fieldtype": "Data",
+   "label": "Backup Issue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "backup_files",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Backup Files List",
+   "read_only": 1
+  },
+  {
+   "fieldname": "largest_files",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Largest Files",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-12 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Server Monitoring",
+ "name": "Monitored Site",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Server Monitoring Admin",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "site_name",
+ "track_changes": 1
+}
