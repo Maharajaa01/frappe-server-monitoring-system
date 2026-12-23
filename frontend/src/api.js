@@ -1,7 +1,12 @@
 import { store, clearSnapshot } from "./store";
 
 export class OfflineError extends Error {}
-export class ApiError extends Error {}
+export class ApiError extends Error {
+	constructor(message, status = 0) {
+		super(message);
+		this.status = status;
+	}
+}
 
 const PREFIX = "/api/method/server_monitoring.api.";
 
@@ -33,7 +38,7 @@ export async function call(method, args = {}, post = false) {
 		if (response.status === 401 || /session|login|Guest/i.test(body)) location.href = "/login?redirect-to=" + encodeURIComponent(location.pathname);
 		throw new ApiError("You do not have access to this.");
 	}
-	if (!response.ok) throw new ApiError((await serverMessage(response)) || `The server answered with an error (${response.status}).`);
+	if (!response.ok) throw new ApiError((await serverMessage(response)) || `The server answered with an error (${response.status}).`, response.status);
 	return (await response.json()).message;
 }
 

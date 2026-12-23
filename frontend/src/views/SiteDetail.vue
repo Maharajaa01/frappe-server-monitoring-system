@@ -136,7 +136,11 @@ const tableCols = [{ key: "name", label: "Table", strong: true }, { key: "rows",
 			</section>
 			<section class="panel">
 				<header><h2>Installed applications</h2></header>
-				<div class="body flush"><DataTable :columns="[{ key: 'app', label: 'App', strong: true }, { key: 'version', label: 'Version', num: true }]" :rows="s.installed_applications" empty="Not read yet." /></div>
+				<div class="body flush">
+					<DataTable :columns="[{ key: 'app', label: 'App', strong: true }, { key: 'version', label: 'Version', num: true }, { key: 'claude', label: '' }]" :rows="s.installed_applications" empty="Not read yet.">
+						<template #claude="{ row }"><RouterLink class="btn" :to="{ path: '/terminal', query: { app: row.app, site: name } }" :aria-label="'Ask Claude about ' + row.app">Ask Claude</RouterLink></template>
+					</DataTable>
+				</div>
 			</section>
 		</div>
 		<div class="cols">

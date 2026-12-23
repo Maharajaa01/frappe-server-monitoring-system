@@ -79,6 +79,31 @@ async function copy() {
 		toast("Select the text and copy it by hand.");
 	}
 }
+// Claude terminal: only switching it off lives here; it is set up on its own page.
+const terminal = ref(null);
+const termLogin = ref("");
+const termError = ref("");
+async function loadTerminal() {
+	try {
+		terminal.value = await call("terminal.get_status");
+	} catch {
+		terminal.value = null;
+	}
+}
+onMounted(loadTerminal);
+async function disableTerminal() {
+	termError.value = "";
+	if (!confirm("Turn off the Claude terminal?\n\nThe terminal password is removed and every open terminal stops. Set a new password on the Claude terminal page to turn it on again.")) return;
+	try {
+		await call("terminal.disable", { login_password: termLogin.value }, true);
+		termLogin.value = "";
+		toast("Claude terminal turned off.");
+		loadTerminal();
+	} catch (e) {
+		termError.value = e.message;
+	}
+}
+
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 const installed = ref(false);
 async function install() {
@@ -148,6 +173,22 @@ async function install() {
 				<pre class="secret">{{ configText }}</pre>
 				<p style="margin-top: 8px; display: flex; gap: 8px"><button class="btn primary" @click="copy">Copy</button><button class="btn" @click="issued = null">I have saved it</button></p>
 			</div>
+		</div>
+	</section>
+
+	<section v-if="terminal" class="panel">
+		<header><h2>Claude terminal</h2><span class="aside">{{ terminal.password_set ? "On" : "Off" }}</span></header>
+		<div class="body">
+			<template v-if="terminal.password_set">
+				<p>The terminal is on and protected by its own password. Turning it off removes that password and stops every open terminal.</p>
+				<form class="form" style="margin-top: 12px" @submit.prevent="disableTerminal">
+					<label>Your login password<input v-model="termLogin" type="password" required autocomplete="current-password" /><span class="help">The password you sign in to this site with.</span></label>
+				</form>
+				<p v-if="termError" style="color: var(--bad); margin-top: 10px">{{ termError }}</p>
+				<p style="margin-top: 12px"><button class="btn" style="color: var(--bad)" :disabled="!termLogin" @click="disableTerminal">Turn off the terminal</button></p>
+			</template>
+			<p v-else>Off. <RouterLink to="/terminal">Set a terminal password</RouterLink> to use Claude Code from this app.</p>
+			<p class="note">Every unlock, failed password, opened and closed terminal is written to <code>logs/server_monitoring.terminal.log</code> on the server.</p>
 		</div>
 	</section>
 

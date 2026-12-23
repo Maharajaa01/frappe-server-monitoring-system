@@ -1,6 +1,6 @@
 # Server Monitoring: development status
 
-Last updated: 2026-11-18
+Last updated: 2026-12-01
 
 ## Environment (inspected)
 
@@ -88,6 +88,7 @@ deploy/                  systemd unit and no-root cron keepalive for the agent
 | 5 Analytics, growth estimates, reports | Done, tested | growth by day and month, straight-line disk fill estimate (labelled as an estimate, refuses under 3 days of data), 7 reports with date range, CSV export, print-to-PDF |
 | 6 Alerts | Done, tested | 15 conditions, one alert per problem, auto-resolve, cooldown reopen, acknowledge/resolve, in-app notifications, optional email. WhatsApp is not built |
 | 7 PWA | Done, tested | Vue app at /monitor, manifest, icons, service worker scoped to /monitor, offline shell with dated last snapshot, update prompt. No Frappe core or nginx changes |
+| Claude terminal | Done, tested | Claude Code in an app's folder from the PWA (site → app → Ask Claude). See below |
 | 8 PWA telemetry, multi-server reports | Not started | telemetry needs a script on customer sites plus consent settings; server selection exists in the UI state but there is no second server to test with |
 
 Navigation entries for unbuilt sections show "Not built yet"; no placeholder numbers anywhere.
@@ -300,3 +301,34 @@ Agent log: `~/.local/state/server-monitor/agent.log`. Config: `~/.config/server-
 3. To remove the data: delete the four DocTypes' records, or `bench --site admin.dreamtechsolution.com
    uninstall-app server_monitoring` (drops only this app's DocTypes). Customer sites were never touched.
 4. Code: `git checkout 43c9d07` in `apps/server_monitoring`, then restart the bench processes.
+
+### Claude terminal (2026-12-01)
+
+Open Claude Code on the phone in `apps/<app>` of this bench: Sites → a site → Installed
+applications → Ask Claude, or "Claude terminal" in the menu.
+
+```
+PWA (xterm.js, key bar, compose box)
+  -> POST server_monitoring.api.terminal.*  (long-poll read, 20 s; ordinary HTTPS, no nginx change)
+  -> Unix socket ~/.config/server-monitor/terminal.sock (0600, peer uid checked)
+  -> terminal daemon (python -m server_monitoring.terminal, no frappe import, started on
+     demand by the first open, exits after 15 idle minutes) owns the PTYs
+```
+
+- SSH password login is off on this server (`PasswordAuthentication no`), so the gate is a
+  separate terminal password: hash in `__Auth` (doctype/name Monitoring Settings, field
+  terminal_password). Setting or removing it needs the login password. Unlock is bound to the
+  Frappe session and lasts 15 minutes after the last keystroke; 5 wrong passwords lock it for
+  everyone for 15 minutes. Needs the monitoring role and System Manager.
+- The daemon only runs `claude` or `claude --continue`, in a folder directly under apps/
+  (symlinks and paths refused). Clean environment: only HOME/PATH/locale/TERM plus an
+  ANTHROPIC_API_KEY or proxy if set. At most 4 terminals; 2 MB of output kept per terminal and
+  replayed on reconnect; a terminal no one has looked at for 4 hours is closed.
+- Terminals survive the phone locking or leaving the page. Claude's own permission settings
+  (`~/.claude/settings.json`) apply, the same as over SSH.
+- Audit: `logs/server_monitoring.terminal.log` (unlocks, failures, open/close),
+  `logs/server-monitor-terminal.log` (daemon).
+- Tested: 4 daemon unit tests (`python -m unittest server_monitoring.terminal.tests.test_daemon`);
+  API over HTTP on a private gunicorn (locked → 423, wrong password counted, foreign session and
+  `../` app refused, prompt → Claude reply in about 2 s, close, lock); headless Chromium as an
+  iPhone 13 through site → Ask Claude → unlock → prompt → reply → close, no overflow at 390 px.

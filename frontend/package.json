@@ -10,6 +10,8 @@
 	"dependencies": {
 		"@fontsource/ibm-plex-sans": "^5.1.0",
 		"@fontsource/ibm-plex-sans-condensed": "^5.1.0",
+		"@xterm/addon-fit": "^0.10.0",
+		"@xterm/xterm": "^5.5.0",
 		"vue": "^3.5.13",
 		"vue-router": "^4.4.5"
 	},

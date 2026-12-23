@@ -16,6 +16,7 @@ export const NAV = [
 	{ path: "/backups", label: "Backups", view: "Backups" },
 	{ group: "Manage" },
 	{ path: "/bench", label: "Sites and apps", view: "Bench" },
+	{ path: "/terminal", label: "Claude terminal", view: "Terminal" },
 	{ path: "/reports", label: "Reports", view: "Reports" },
 	{ path: "/pwa", label: "PWA monitoring", view: "Pwa" },
 	{ path: "/settings", label: "Settings", view: "Settings" },
